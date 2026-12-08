@@ -9,5 +9,6 @@ dependencies = [
     "bokeh",
     "geopandas",
     "populationsim>=0.10.0",
-    "iteround"
+    "iteround",
+    "openpyxl>=3.1.5",
 ]
