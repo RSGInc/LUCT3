@@ -112,9 +112,9 @@ class LUConverter(object):
         self.beach = pd.DataFrame()
         self.openspace = pd.DataFrame()
         self.density_change = pd.DataFrame()
+        self.read_inputs()
 
     def __call__(self):
-        self.read_inputs()
         if len(self.inupdate) == 0:
             print("No Landuse Changes made")
             with open(_join(self.outdir, "temp", "no_lu.txt"), "w") as f:
