@@ -647,11 +647,11 @@ class LUConverter(object):
             right_index=True,
         )
         hotel_cols = [
-            "budgetroom",
-            "economyroom",
-            "luxuryroom",
-            "midpriceroom",
-            "upscaleroom",
+            # "budgetroom",
+            # "economyroom",
+            # "luxuryroom",
+            # "midpriceroom",
+            # "upscaleroom",
             "hotelroomtotal",
         ]
         for col in hotel_cols[:-1]:
