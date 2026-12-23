@@ -149,8 +149,8 @@ class LUConverter(object):
         equiv_min["dist"] = equiv_min["walk"]
 
         def density_function(mgra_in):
-            eqmn = equiv_min[equiv_min["OMAZ"] == mgra_in]
-            mgra_circa_oth = eqmn[eqmn["dist"] < buffer]["DMAZ"].unique()
+            eqmn = equiv_min[equiv_min["i"] == mgra_in]
+            mgra_circa_oth = eqmn[eqmn["dist"] < buffer]["j"].unique()
             totEmp = mgra_landuse[mgra_landuse.mgra.isin(mgra_circa_oth)][
                 "emp_total"
             ].sum()
