@@ -548,17 +548,14 @@ class LUConverter(object):
         # update employment based on housing
         # housing/employee
         hh_only_mgra = self.mgra_full[self.mgra_full.hh_only == 1].MGRA.unique()
-        # self.mgra_full['CPNAME'] = np.where(self.mgra_full.NAME == 'SAN DIEGO',self.mgra_full.CPNAME, self.mgra_full.NAME)
-        emp_msa_hh = self.inmgra[
-            self.inmgra.mgra.isin(hh_only_mgra)
-        ]  # .merge(self.mgra_full[self.mgra_full.hh_only ==1][['MGRA','CPNAME']].rename(columns = {'MGRA':'mgra'}), how = 'left', on = 'mgra')
-        # OPTIONAL FILTER
-        # emp_cpa_hh   = emp_cpa_hh[emp_cpa_hh.emp_total > 0]
-        emp_msa_hh = emp_msa_hh.groupby("pseudomsa", as_index=False)[
-            list(empcols) + ["emp_total", "hs"]
-        ].sum()
-        emp_msa_hh = pd.concat([emp_msa_hh, emp_msa_hh.sum()], ignore_index=True)
-        emp_msa_hh.iloc[[-1], [0]] = "REGIONAL"
+        count_cols = list(empcols) + ["emp_total", "hs"]
+        housing_emp_base = self.inmgra[["mgra", "pseudomsa"] + count_cols].copy()
+        housing_emp_base["pseudomsa"] = housing_emp_base["pseudomsa"].astype("string")
+        emp_msa_hh = housing_emp_base.loc[housing_emp_base.mgra.isin(hh_only_mgra)]
+        emp_msa_hh = emp_msa_hh.groupby("pseudomsa", as_index=False)[count_cols].sum()
+        regional_totals = emp_msa_hh[count_cols].sum().to_frame().T
+        regional_totals["pseudomsa"] = pd.array(["REGIONAL"], dtype="string")
+        emp_msa_hh = pd.concat([emp_msa_hh, regional_totals], ignore_index=True)
         emp_msa_hh["hh_emp"] = emp_msa_hh["hs"] / emp_msa_hh["emp_total"]
         for col in empcols:
             emp_msa_hh[col] = emp_msa_hh[col] / emp_msa_hh["emp_total"]
@@ -566,7 +563,7 @@ class LUConverter(object):
         hh_emp_update = self.inupdate.copy()
         hh_emp_update = hh_emp_update.groupby("MGRA").sum()
         hh_emp_update = hh_emp_update.merge(
-            self.inmgra[["mgra", "pseudomsa"]].rename(columns={"mgra": "MGRA"}),
+            housing_emp_base[["mgra", "pseudomsa"]].rename(columns={"mgra": "MGRA"}),
             how="left",
             on="MGRA",
         )
