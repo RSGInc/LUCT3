@@ -1138,9 +1138,9 @@ class LUConverter(object):
         self.enrollment["othercollegeenroll"] = np.where(
             self.enrollment.lu_code.isin(self.oth_coll), self.enrollment["Students"], 0
         )
-        self.enrollment["adultschenrl"] = np.where(
-            self.enrollment.lu_code.isin(self.adlt_enrl), self.enrollment["Students"], 0
-        )
+        # self.enrollment["adultschenrl"] = np.where(
+        #     self.enrollment.lu_code.isin(self.adlt_enrl), self.enrollment["Students"], 0
+        # )
         self.enrollment["tot_enroll"] = self.enrollment["Students"]
         self.enrollment = self.enrollment.groupby("MGRA").sum()
         enroll_cols = [
@@ -1148,7 +1148,7 @@ class LUConverter(object):
             "enrollgrade9to12",
             "collegeenroll",
             "othercollegeenroll",
-            "adultschenrl",
+            # "adultschenrl",
         ]
 
         if (
@@ -1159,7 +1159,7 @@ class LUConverter(object):
                     "enrollgrade9to12",
                     "collegeenroll",
                     "othercollegeenroll",
-                    "adultschenrl",
+                    # "adultschenrl",
                 ]
             ]
             .sum()
@@ -1179,7 +1179,7 @@ class LUConverter(object):
                     "enrollgrade9to12",
                     "collegeenroll",
                     "othercollegeenroll",
-                    "adultschenrl",
+                    # "adultschenrl",
                 ]
             ]
             .set_index("mgra")
@@ -1190,7 +1190,7 @@ class LUConverter(object):
                         "enrollgrade9to12",
                         "collegeenroll",
                         "othercollegeenroll",
-                        "adultschenrl",
+                        # "adultschenrl",
                     ]
                 ],
                 how="inner",
@@ -1210,10 +1210,10 @@ class LUConverter(object):
                             "collegeenroll",
                             "othercollegeenroll",
                             "othercollegeenroll",
-                            "adultschenrl",
-                            "adultschenrl",
+                            # "adultschenrl",
+                            # "adultschenrl",
                         ],
-                        ["orig", "update"] * 5,
+                        ["orig", "update"] * 4,
                     )
                 ]
             ]
@@ -1225,7 +1225,7 @@ class LUConverter(object):
                 + self.compare_enrollment["enrollgrade9to12_{}".format(suf)]
                 + self.compare_enrollment["collegeenroll_{}".format(suf)]
                 + self.compare_enrollment["othercollegeenroll_{}".format(suf)]
-                + self.compare_enrollment["adultschenrl_{}".format(suf)]
+                # + self.compare_enrollment["adultschenrl_{}".format(suf)]
             )
         if self.override_lu:
             for col in [
