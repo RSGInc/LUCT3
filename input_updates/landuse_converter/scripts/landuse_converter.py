@@ -181,16 +181,20 @@ class LUConverter(object):
         the land use dataframe "out_mgra", and the relevant columns,"col_list".
         """
         out = out_mgra.copy()
+        for col in col_list:
+            if col not in df.columns:
+                continue
+            col_type = self.inmgra[col].dtype.name
+            if col_type == "int64":
+                df[col] = df[col].fillna(0).round(0).astype(col_type)
+            else:
+                df[col] = df[col].astype(col_type)
+
         if override:
             out.loc[list(df.index), col_list] = df.loc[list(df.index), col_list]
         else:
             out[col_list] = out[col_list].add(df[col_list], fill_value=0)
-        for col in col_list:
-            col_type = self.inmgra[col].dtype.name
-            if col_type == "int64":
-                out[col] = out[col].fillna(0).round(0).astype(col_type)
-            else:
-                out[col] = out[col].astype(col_type)
+
         return out
 
     def add_choro_group(
