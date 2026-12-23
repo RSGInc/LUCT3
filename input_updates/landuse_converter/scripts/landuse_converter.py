@@ -146,7 +146,7 @@ class LUConverter(object):
             # merge syntetic population to landuse
         # all street distance
         equiv_min = pd.read_csv(_join(self.mdldir, self.walk_dist_file))
-        equiv_min["dist"] = equiv_min["DISTWALK"]
+        equiv_min["dist"] = equiv_min["walk"]
 
         def density_function(mgra_in):
             eqmn = equiv_min[equiv_min["OMAZ"] == mgra_in]
